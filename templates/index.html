@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Quest | Анкета любимой игры</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="icon" href="https://api.dicebear.com/7.x/avataaars/svg?seed=Game" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Navigation Header -->
+            <header>
+                <h1>Game Quest AI</h1>
+                <p>Поделись своей историей о любимой игре</p>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="step-indicator">
+                    <span id="stepCounter">Шаг 1 из 4</span>
+                    <span id="stepPercent">0% Заполнено</span>
+                </div>
+            </div>
+
+            <!-- Questionnaire Form -->
+            <form id="gameForm">
+                <!-- STEP 1: Basic Info -->
+                <div class="form-step active" data-step="1">
+                    <div class="input-group">
+                        <label for="username">Твое Имя/Никнейм</label>
+                        <input type="text" id="username" placeholder="Крутой Игрок" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gameName">Название игры</label>
+                        <input type="text" id="gameName" placeholder="Напр. Cyberpunk 2077" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="developer">Разработчик / Студия</label>
+                        <input type="text" id="developer" placeholder="Напр. CD Projekt Red" required>
+                    </div>
+                    <div class="rating-grid">
+                        <div class="input-group">
+                            <label for="genre">Жанр</label>
+                            <input type="text" id="genre" placeholder="RPG, Shooter..." required>
+                        </div>
+                        <div class="input-group">
+                            <label for="platform">Платформа</label>
+                            <select id="platform" required>
+                                <option value="" disabled selected>Выбери...</option>
+                                <option value="PC">🖥 PC</option>
+                                <option value="Console">🎮 Console</option>
+                                <option value="Mobile">📱 Mobile</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Style & Experience -->
+                <div class="form-step" data-step="2">
+                    <div class="input-group">
+                        <label for="world_type">Тип игрового мира</label>
+                        <select id="world_type" required>
+                            <option value="Open">🌎 Открытый мир</option>
+                            <option value="Linear">🛤 Линейный</option>
+                            <option value="Session-based">⏳ Сессионный</option>
+                        </select>
+                    </div>
+                    <div class="input-group range-wrap">
+                        <label for="difficulty">Сложность (1-10)</label>
+                        <input type="range" id="difficulty" min="1" max="10" value="5">
+                        <span class="range-value">5</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="favorite_character">Любимый персонаж</label>
+                        <input type="text" id="favorite_character" placeholder="Имя героя...">
+                    </div>
+                    <div class="input-group">
+                        <label for="reasons">3 причины, почему она лучшая</label>
+                        <textarea id="reasons" placeholder="Сюжет, графика, свобода..."></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Ratings -->
+                <div class="form-step" data-step="3">
+                    <label>🏆 Твои оценки (0 - 10)</label>
+                    <div class="rating-grid">
+                        <div class="input-group range-wrap">
+                            <label>Геймплей</label>
+                            <input type="range" id="rating-gameplay" min="0" max="10" value="8">
+                            <span class="range-value">8</span>
+                        </div>
+                        <div class="input-group range-wrap">
+                            <label>Сюжет</label>
+                            <input type="range" id="rating-plot" min="0" max="10" value="8">
+                            <span class="range-value">8</span>
+                        </div>
+                        <div class="input-group range-wrap">
+                            <label>Графика</label>
+                            <input type="range" id="rating-graphics" min="0" max="10" value="8">
+                            <span class="range-value">8</span>
+                        </div>
+                        <div class="input-group range-wrap">
+                            <label>Музыка</label>
+                            <input type="range" id="rating-music" min="0" max="10" value="8">
+                            <span class="range-value">8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Final Touch -->
+                <div class="form-step" data-step="4">
+                    <div class="input-group">
+                        <label for="additional">💬 Совет или крутой момент</label>
+                        <textarea id="additional" placeholder="Расскажи секрет или свою историю..."></textarea>
+                    </div>
+                    <div class="success-screen" id="finalPreview" style="display:none">
+                         <div class="success-icon">✓</div>
+                         <p>Почти готово! Нажми "Отправить", чтобы сохранить свою анкету.</p>
+                    </div>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="button-group">
+                    <button type="button" id="prevBtn" class="btn-secondary" style="display:none">
+                        Назад
+                    </button>
+                    <button type="button" id="nextBtn" class="btn-primary">
+                        Далее
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Overlay -->
+            <div id="successOverlay" style="display:none; text-align: center;">
+                 <div class="success-icon">🏆</div>
+                 <h2 style="margin-bottom:1rem">Анкета отправлена!</h2>
+                 <p style="color:var(--text-muted); margin-bottom:2rem">Твои игровые предпочтения надежно сохранены.</p>
+                 <button onclick="location.reload()" class="btn-primary">Заполнить еще раз</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripting -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

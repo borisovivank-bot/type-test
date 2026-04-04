@@ -1,0 +1,54 @@
+[
+    {
+        "user_info": {
+            "username": "Lesharack757",
+            "id": "web_user_600"
+        },
+        "game_info": {
+            "name": "Fnaf",
+            "developer": "Skott Caowton",
+            "genre": "Horror",
+            "platform": "PC"
+        },
+        "style": {
+            "world_type": "Session-based",
+            "difficulty": "10",
+            "favorite_character": "Freddy"
+        },
+        "reasons": "Сюжет графика и ностальгия",
+        "ratings": {
+            "gameplay": "10",
+            "plot": "10",
+            "graphics": "10",
+            "music": "10"
+        },
+        "additional": "Я прошёл все ночи в первой части фнафа",
+        "timestamp": "2026-04-04T10:50:32.985858"
+    },
+    {
+        "user_info": {
+            "username": "Samurai75788",
+            "id": "web_user_492"
+        },
+        "game_info": {
+            "name": "Roblox",
+            "developer": "Roblox Studio",
+            "genre": "1 vs all",
+            "platform": "PC"
+        },
+        "style": {
+            "world_type": "Open",
+            "difficulty": "8",
+            "favorite_character": "Ra11nix"
+        },
+        "reasons": "Мульти плеер,  множество игр и множество аксессуаров",
+        "ratings": {
+            "gameplay": "10",
+            "plot": "10",
+            "graphics": "6",
+            "music": "10"
+        },
+        "additional": "У меня очень много крутых вещей",
+        "timestamp": "2026-04-04T10:44:04.298853"
+    }
+]

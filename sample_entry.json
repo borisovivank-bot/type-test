@@ -1,0 +1,25 @@
+{
+  "game_info": {
+    "name": "The Witcher 3: Wild Hunt",
+    "developer": "CD Projekt Red",
+    "genre": "RPG",
+    "platform": "PC / Console"
+  },
+  "style": {
+    "world_type": "Открытый",
+    "difficulty": "8/10",
+    "favorite_character": "Геральт"
+  },
+  "reasons": [
+    "Потрясающая атмосфера и музыка",
+    "Глубокий сюжет и второстепенные квесты",
+    "Живой и детализированный мир"
+  ],
+  "ratings": {
+    "gameplay": 9,
+    "plot": 10,
+    "graphics": 9,
+    "music": 10
+  },
+  "additional_info": "Совет новичкам: Не забывайте про эликсиры и масла перед боем!"
+}
